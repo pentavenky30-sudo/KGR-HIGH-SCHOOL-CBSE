@@ -8,9 +8,9 @@ import {
   whatsappUrl,
 } from '@/data/school'
 
-export function Footer() {
-  const year = new Date().getFullYear()
+const currentYear = new Date().getFullYear()
 
+export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
       <div
@@ -136,7 +136,7 @@ export function Footer() {
         <div className="mt-14 border-t border-white/10 pt-6">
           <div className="flex flex-col gap-4 text-[10.5px] leading-relaxed text-paper/35 md:flex-row md:items-start md:justify-between">
             <p className="max-w-2xl">
-              © {year} KGR High School, Mothe, Jagtial. Affiliation No.{' '}
+              © {currentYear} KGR High School, Mothe, Jagtial. Affiliation No.{' '}
               {school.affiliationNo}. The affiliation number and other details
               are reproduced from school-published material — please verify
               current particulars with the school office or the CBSE school
