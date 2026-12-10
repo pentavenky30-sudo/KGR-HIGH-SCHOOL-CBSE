@@ -24,37 +24,36 @@ npm run dev
 
 Open **http://localhost:5173/**.
 
-Production build:
+Production build and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy to Vercel
+The production build is based at `/KGR-HIGH-SCHOOL-CBSE/`, so the preview URL is **http://localhost:4173/KGR-HIGH-SCHOOL-CBSE/**.
 
-The repository includes `vercel.json` with the SPA rewrite needed for routes such as `/about` and `/admissions`.
+## Deploy to GitHub Pages
 
-1. Push this project to GitHub.
-2. Sign in to [vercel.com](https://vercel.com) and choose **Add New → Project**.
-3. Import the `KGR-HIGH-SCHOOL-CBSE` repository.
-4. Vercel should auto-detect **Vite**. Confirm these settings:
-   - **Framework Preset:** Vite
-   - **Root Directory:** `./` (the repository root)
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-   - **Install Command:** `npm install`
-5. Leave environment variables empty — the site has no backend or secrets.
-6. Click **Deploy**. The first build normally takes 1–2 minutes.
-7. Open the generated `*.vercel.app` URL and test every route. Add a custom domain later under **Project → Settings → Domains** if required.
+**Live site:** https://pentavenky30-sudo.github.io/KGR-HIGH-SCHOOL-CBSE/
 
-CLI alternative:
+Deployment runs automatically through GitHub Actions (`.github/workflows/deploy-pages.yml`) on every push to `main`. No Vercel or paid hosting is used.
 
-```bash
-npm i -g vercel
-vercel
-vercel --prod
-```
+How it is configured:
+
+- `vite.config.ts` sets the production base to `/KGR-HIGH-SCHOOL-CBSE/`; the dev server stays at `/`.
+- `src/main.tsx` gives React Router the matching basename.
+- `src/data/media.ts` prefixes photographs with `BASE_URL`, so images load from the project subpath.
+- The workflow copies `dist/index.html` to `dist/404.html`. GitHub Pages serves that file for direct visits to routes such as `/about` and `/gallery`, and React Router renders the right page.
+
+One-time repository setup:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main`, or open the **Actions** tab and run **Deploy to GitHub Pages** manually.
+4. Wait for the `deploy` job to finish, then open the live URL above.
+
+No environment variables, secrets or paid services are required.
 
 ## Project structure
 
@@ -123,4 +122,4 @@ GitHub: `https://github.com/pentavenky30-sudo/KGR-HIGH-SCHOOL-CBSE`
 
 ## Status
 
-Ready for demonstration and Vercel deployment. School-specific facts marked for confirmation should be verified with the school office before a public launch.
+Ready for demonstration and deployment on GitHub Pages. School-specific facts marked for confirmation should be verified with the school office before a public launch.

@@ -1,8 +1,0 @@
-# Files excluded from Vercel uploads/deployment.
-# The local QA harness stays in the repository but is not part of the public site.
-public/dev-preview.html
-
-# Local development artifacts
-node_modules
-dist
-KGR-HIGH-SCHOOL-CBSE-
