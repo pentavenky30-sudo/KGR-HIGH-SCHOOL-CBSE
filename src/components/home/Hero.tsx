@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/shared/Button'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { campusHero } from '@/data/media'
 import { EASE } from '@/lib/motion'
 
@@ -17,11 +18,10 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper">
       <div className="absolute inset-0 -z-20 overflow-hidden">
-        <img
-          src={campusHero.src}
-          alt={campusHero.alt}
-          loading="eager"
-          decoding="async"
+        <PhotoImage
+          photo={campusHero}
+          priority
+          sizes="100vw"
           className="h-full w-full object-cover object-[62%_center] md:animate-slow-zoom"
         />
       </div>

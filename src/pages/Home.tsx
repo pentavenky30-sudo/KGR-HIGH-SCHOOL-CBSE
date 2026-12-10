@@ -10,12 +10,15 @@ import { Hero } from '@/components/home/Hero'
 import { Button } from '@/components/shared/Button'
 import { Counter } from '@/components/shared/Counter'
 import { CTASection } from '@/components/shared/CTASection'
+import { LogoMark } from '@/components/shared/Logo'
 import { Marquee } from '@/components/shared/Marquee'
 import { ParallaxPhoto } from '@/components/shared/ParallaxPhoto'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { PhotoPlaceholder } from '@/components/shared/PhotoPlaceholder'
 import { Reveal, Stagger, StaggerItem } from '@/components/shared/Reveal'
 import { SectionHeading } from '@/components/shared/SectionHeading'
-import { achievements } from '@/data/school'
+import { YouTubeShowcase } from '@/components/shared/YouTubeShowcase'
+import { achievements, school } from '@/data/school'
 import {
   celebrationPhoto,
   classroomPhoto,
@@ -27,16 +30,16 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 
 const tickerItems = [
   'CBSE Curriculum',
-  'Pre-primary to Class X',
+  'UKG to Class X',
   'NSEJS 2024',
   'RMO 2024',
-  'Computer Laboratory',
-  'Library',
-  'Playgrounds',
-  'Basketball',
-  'Music',
+  'Computer Lab · Broadband',
+  '3,500+ Digital Library',
+  'Composite Science Lab',
+  'Basketball · Skating',
+  'Kickboxing · Karate',
+  'Music, Yoga & Dance',
   'IIT Preparation Programme',
-  'AI & Practical Learning',
 ]
 
 const pillars = [
@@ -190,12 +193,30 @@ export function Home() {
               ))}
             </div>
 
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-ink/10 bg-chalk/70 p-4">
+              <LogoMark
+                alt="Official KGR High School crest"
+                className="h-14 w-auto md:h-16"
+              />
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue">
+                  Official School Motto
+                </p>
+                <p className="mt-1 font-display text-[1.25rem] italic leading-snug text-ink">
+                  “{school.motto}”
+                </p>
+              </div>
+            </div>
+
             <div className="mt-9 flex flex-wrap gap-3">
               <Button to="/about" variant="outline" arrow>
                 About the school
               </Button>
               <Button to="/academics" variant="outline">
                 Explore academics
+              </Button>
+              <Button to="/fees" variant="outline">
+                Fees &amp; uniform
               </Button>
             </div>
           </div>
@@ -601,11 +622,9 @@ export function Home() {
                 to="/facilities"
                 className="group relative block h-[22rem] overflow-hidden rounded-3xl md:h-full md:min-h-[28rem]"
               >
-                <img
-                  src={computerLabPhoto.src}
-                  alt={computerLabPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={computerLabPhoto}
+                  sizes="(min-width: 768px) 58vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
@@ -631,11 +650,9 @@ export function Home() {
                   to="/facilities"
                   className="group relative block h-[13.5rem] overflow-hidden rounded-3xl"
                 >
-                  <img
-                    src={classroomPhoto.src}
-                    alt={classroomPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={classroomPhoto}
+                    sizes="(min-width: 768px) 42vw, 100vw"
                     className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
@@ -649,11 +666,9 @@ export function Home() {
                   to="/facilities"
                   className="group relative block h-[13.5rem] overflow-hidden rounded-3xl"
                 >
-                  <img
-                    src={playgroundPhoto.src}
-                    alt={playgroundPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={playgroundPhoto}
+                    sizes="(min-width: 768px) 42vw, 100vw"
                     className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
@@ -669,11 +684,9 @@ export function Home() {
                 to="/student-life"
                 className="group relative block h-[15rem] overflow-hidden rounded-3xl"
               >
-                <img
-                  src={yogaPhoto.src}
-                  alt={yogaPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={yogaPhoto}
+                  sizes="(min-width: 768px) 42vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
@@ -688,11 +701,9 @@ export function Home() {
                 to="/student-life"
                 className="group relative block h-[15rem] overflow-hidden rounded-3xl"
               >
-                <img
-                  src={celebrationPhoto.src}
-                  alt={celebrationPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={celebrationPhoto}
+                  sizes="(min-width: 768px) 58vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
@@ -719,8 +730,8 @@ export function Home() {
               intro="Sport, music and the life of the school are not extras. They are part of how children learn to work with others, take turns and try."
             />
             <Reveal delay={0.1}>
-              <Button to="/student-life" variant="outline" arrow>
-                Student life
+              <Button to="/co-curricular" variant="outline" arrow>
+                Co-Curricular Activities
               </Button>
             </Reveal>
           </div>
@@ -729,11 +740,9 @@ export function Home() {
             <StaggerItem>
               <article className="h-full overflow-hidden rounded-3xl border border-ink/10 bg-paper">
                 <div className="h-56 overflow-hidden">
-                  <img
-                    src={playgroundPhoto.src}
-                    alt={playgroundPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={playgroundPhoto}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -780,24 +789,22 @@ export function Home() {
             <StaggerItem>
               <article className="h-full overflow-hidden rounded-3xl border border-ink/10 bg-paper">
                 <div className="h-56 overflow-hidden">
-                  <img
-                    src={celebrationPhoto.src}
-                    alt={celebrationPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={celebrationPhoto}
+                    sizes="(min-width: 768px) 33vw, 100vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="p-6">
                   <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-blue">
-                    Community
+                    Community &amp; Events
                   </p>
                   <h3 className="mt-2 text-[1.35rem] tracking-[-0.03em]">
-                    Celebrations &amp; care
+                    Celebrations &amp; stage
                   </h3>
                   <p className="mt-2 text-[12.5px] leading-[1.8] text-body">
-                    Festivals, safety demonstrations and planting drives make
-                    the school a community, not just a campus.
+                    South Indian drama, District Science Fair, festivals, and
+                    safety demonstrations build confidence together.
                   </p>
                 </div>
               </article>
@@ -805,17 +812,48 @@ export function Home() {
           </Stagger>
         </div>
 
+        <div className="container-x pb-16 pt-2">
+          <div className="grid gap-10 rounded-4xl border border-ink/10 bg-paper p-6 shadow-card md:p-9 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-blue">Official School Video</p>
+              <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.03] tracking-[-0.04em]">
+                Experience KGR in{' '}
+                <span className="serif-accent text-blue">motion.</span>
+              </h3>
+              <p className="mt-3 text-[13px] leading-[1.85] text-body">
+                Watch the official KGR High School showcase video and follow our
+                latest campus moments on Facebook, Instagram, and YouTube.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button to="/co-curricular" variant="primary" size="sm" arrow>
+                  Co-Curricular Activities
+                </Button>
+                <Button href={school.socials[2].href} variant="outline" size="sm">
+                  YouTube @schsjgl7132
+                </Button>
+              </div>
+            </div>
+            <div className="min-w-0 lg:col-span-7">
+              <YouTubeShowcase
+                videoId={school.promoVideo.id}
+                title={school.promoVideo.title}
+                url={school.promoVideo.url}
+              />
+            </div>
+          </div>
+        </div>
+
         <div className="border-t border-ink/10 py-4">
           <Marquee reverse speed={52}>
             {[
               'Basketball',
-              'Yoga',
-              'Music',
+              'Kickboxing',
+              'Skating',
+              'South Indian Drama',
+              'District Science Fair',
+              'Yoga & Music',
+              'Carrom & Chess',
               'Annual Day',
-              'Festivals',
-              'Tree Planting',
-              'Fire Safety',
-              'Art & Projects',
             ].map((item) => (
               <span key={item} className="flex items-center">
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/45">

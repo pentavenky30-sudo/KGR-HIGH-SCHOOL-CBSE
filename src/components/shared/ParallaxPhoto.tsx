@@ -9,12 +9,14 @@ export function ParallaxPhoto({
   imgClassName,
   strength = 36,
   priority = false,
+  sizes = '(min-width: 1024px) 60vw, 100vw',
 }: {
   photo: Photo
   className?: string
   imgClassName?: string
   strength?: number
   priority?: boolean
+  sizes?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
@@ -28,6 +30,10 @@ export function ParallaxPhoto({
     <div ref={ref} className={cn('relative overflow-hidden', className)}>
       <motion.img
         src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={sizes}
+        width={photo.width}
+        height={photo.height}
         alt={photo.alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"

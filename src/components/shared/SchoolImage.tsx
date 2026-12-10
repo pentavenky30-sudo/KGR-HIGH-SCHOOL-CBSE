@@ -1,4 +1,5 @@
 import type { Photo } from '@/data/media'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { cn } from '@/lib/utils'
 
 type SchoolImageProps = {
@@ -7,6 +8,7 @@ type SchoolImageProps = {
   imgClassName?: string
   priority?: boolean
   caption?: boolean
+  sizes?: string
 }
 
 export function SchoolImage({
@@ -15,14 +17,14 @@ export function SchoolImage({
   imgClassName,
   priority = false,
   caption = false,
+  sizes,
 }: SchoolImageProps) {
   return (
     <figure className={cn('group/image relative m-0 overflow-hidden', className)}>
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+      <PhotoImage
+        photo={photo}
+        priority={priority}
+        sizes={sizes}
         className={cn(
           'h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/image:scale-[1.035]',
           imgClassName,

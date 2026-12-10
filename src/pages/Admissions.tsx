@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock,
+  Lock,
   MapPin,
   MessageCircle,
   Phone,
@@ -24,27 +25,27 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 
 const steps = [
   {
-    title: 'Send an enquiry',
-    text: 'Use the form on this page or WhatsApp the office. Tell us the class you are asking about and a little about your child.',
+    title: 'Submit admission enquiry',
+    text: 'Fill out the student, parent, and preference details below. Your browser prepares a structured summary for the school office — nothing is stored on a website server.',
   },
   {
     title: 'Speak with the office',
-    text: 'The school office explains the current process, what places may be available and the fee information for your class.',
+    text: 'The school office explains seat availability for the requested class, Day Scholar or Hostel arrangements, and the current verified fee structure.',
   },
   {
     title: 'Visit the campus',
-    text: 'Arrange a visit through the office. The website lists two different closing times, so please call before travelling.',
+    text: 'Arrange a campus visit on Gollapally Road, Mothe. Please call before travelling because the school site lists two closing times.',
   },
   {
     title: 'Complete admission at school',
-    text: 'Formal admission, documents and payment happen through the school office. Nothing on this website reserves a seat.',
+    text: 'Document verification, fee payment, and formal enrollment take place directly at the school office. Nothing on this website reserves a seat.',
   },
 ]
 
 export function Admissions() {
   usePageMeta(
     'Admissions Enquiry — KGR High School (CBSE), Jagtial',
-    'Start an admission enquiry at KGR High School, Mothe, Jagtial. This is an enquiry route, not an application or seat booking.',
+    'Submit an admission enquiry for KGR High School (CBSE), Mothe, Jagtial — student details, parent details, Day Scholar or Hostel preference. Enquiry only, not confirmed admission.',
   )
 
   return (
@@ -60,13 +61,13 @@ export function Admissions() {
             </span>
           </>
         }
-        intro="Admission at KGR begins with a conversation, not a checkout. Send an enquiry, speak to the office, visit the campus and complete the formal process at school."
+        intro="Admission at KGR begins with an honest enquiry, a talk with the school office, and a visit to the campus — never an automated seat checkout."
         photo={campusHero}
         meta={[
-          { label: 'Entry', value: 'Pre-primary to Class X' },
-          { label: 'Enquiries', value: 'WhatsApp or phone' },
-          { label: 'Campus visits', value: 'By arrangement with the office' },
-          { label: 'Fees', value: 'Shared by the school office' },
+          { label: 'Entry', value: 'Pre-primary (UKG) to Class X' },
+          { label: 'Options', value: 'Day Scholar · Hostel' },
+          { label: 'Enquiries', value: 'WhatsApp or office phone' },
+          { label: 'Fees', value: 'Verified directly by school office' },
         ]}
       />
 
@@ -76,11 +77,11 @@ export function Admissions() {
             className="mt-0.5 h-4 w-4 shrink-0 text-ink"
             aria-hidden="true"
           />
-          <p className="text-[11.5px] font-semibold leading-relaxed text-ink/80">
-            This page is an <strong>admission enquiry route</strong>, not an
-            application form. Sending it does not confirm a seat, an admission
-            or a fee. Seat availability changes and is confirmed only by the
-            school office.
+          <p className="text-[11.5px] font-semibold leading-relaxed text-ink/85">
+            <strong>Important:</strong> This page is an{' '}
+            <strong>admission enquiry only</strong>, not a confirmed admission or
+            online application portal. No data is saved on a backend server, and
+            seat availability is confirmed solely by the KGR High School office.
           </p>
         </div>
       </section>
@@ -95,7 +96,7 @@ export function Admissions() {
                 <span className="serif-accent text-blue">guesswork.</span>
               </>
             }
-            intro="A simple path from your first question to a formal admission at the school."
+            intro="A transparent path from your family’s first enquiry to formal admission at the school office."
           />
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -123,11 +124,11 @@ export function Admissions() {
         className="scroll-mt-24 border-y border-ink/10 bg-mist section-pad"
       >
         <div className="container-x grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             <EnquiryForm />
           </div>
 
-          <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-28">
+          <div className="space-y-4 lg:col-span-4 lg:sticky lg:top-28">
             <Reveal>
               <div className="rounded-3xl border border-ink/10 bg-paper p-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue">
@@ -142,7 +143,7 @@ export function Admissions() {
                     >
                       <Phone className="h-4 w-4 text-blue" aria-hidden="true" />
                       {phone.display}
-                      <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-body/40">
+                      <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-body/45">
                         {phone.label}
                       </span>
                     </a>
@@ -171,7 +172,25 @@ export function Admissions() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.06}>
+            <Reveal delay={0.05}>
+              <div className="rounded-3xl border border-ink/10 bg-paper p-6">
+                <div className="flex items-center gap-2">
+                  <Lock className="h-4 w-4 text-blue" aria-hidden="true" />
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue">
+                    How your enquiry is sent
+                  </p>
+                </div>
+                <p className="mt-3 text-[12px] leading-relaxed text-body">
+                  We protect student and parent information by keeping{' '}
+                  <strong className="text-ink">zero server storage</strong>. Your
+                  answers stay in your browser, generate a clean WhatsApp message
+                  that you inspect before sending, and are never uploaded to any
+                  third-party database.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
               <div className="rounded-3xl border border-ink/10 bg-paper p-6">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-blue" aria-hidden="true" />
@@ -203,17 +222,17 @@ export function Admissions() {
                 </p>
                 <ul className="mt-4 space-y-3">
                   {[
-                    'No seat is booked by this form.',
-                    'Fee amounts are not published here — ask the office.',
-                    'Availability can change; the office has the current position.',
-                    'Formal admission happens at the school, in person.',
+                    'No seat is booked by this enquiry form.',
+                    'Current fee details are confirmed directly by the school office.',
+                    'Day Scholar and Hostel availability are verified at admission.',
+                    'Formal admission & document checks happen in person at school.',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <CheckCircle2
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold"
                         aria-hidden="true"
                       />
-                      <span className="text-[11.5px] leading-relaxed text-paper/65">
+                      <span className="text-[11.5px] leading-relaxed text-paper/70">
                         {item}
                       </span>
                     </li>
@@ -244,9 +263,10 @@ export function Admissions() {
                   What to ask the office
                 </p>
                 <ul className="mt-3 space-y-2 text-[11.5px] leading-relaxed text-body">
-                  <li>Current availability for your child’s class.</li>
-                  <li>The fee structure and payment schedule.</li>
-                  <li>The document checklist and visit timing.</li>
+                  <li>Current seat availability for your child’s class.</li>
+                  <li>Current verified fee structure &amp; payment schedule.</li>
+                  <li>School uniform, bus route, or hostel details.</li>
+                  <li>Required documents and campus visit timing.</li>
                 </ul>
               </div>
             </Reveal>
@@ -254,15 +274,18 @@ export function Admissions() {
 
           <div className="lg:col-span-8">
             <Accordion items={admissionsFaq} />
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button to="/contact" variant="outline" arrow>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Button to="/fees" variant="primary" arrow>
+                Fees &amp; uniform info
+              </Button>
+              <Button to="/contact" variant="outline">
                 Contact &amp; directions
               </Button>
               <Link
                 to="/resources"
                 className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-ink"
               >
-                Fees, exams &amp; homework links
+                Exams &amp; homework links
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

@@ -215,21 +215,26 @@ export function Resources() {
 
             <div className="mt-8 flex flex-col gap-3 rounded-2xl bg-ink p-5 text-paper sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[12px] font-bold">Need a link that is missing?</p>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-paper/50">
-                  Ask the office for the current sheet or document.
+                <p className="text-[12px] font-bold">Looking for fee &amp; uniform info?</p>
+                <p className="mt-1 text-[10.5px] leading-relaxed text-paper/55">
+                  View our transparent fees notice or ask the office directly.
                 </p>
               </div>
-              <Button
-                href={whatsappUrl(
-                  'Hello KGR High School, I need help finding a homework or school resource link.',
-                )}
-                variant="gold"
-                size="sm"
-                className="shrink-0"
-              >
-                Ask on WhatsApp
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button to="/fees" variant="ghost-light" size="sm">
+                  Fees &amp; Uniform
+                </Button>
+                <Button
+                  href={whatsappUrl(
+                    'Hello KGR High School, I need help finding a homework or school resource link.',
+                  )}
+                  variant="gold"
+                  size="sm"
+                  className="shrink-0"
+                >
+                  Ask on WhatsApp
+                </Button>
+              </div>
             </div>
           </div>
         </div>

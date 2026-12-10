@@ -3,14 +3,15 @@ import { Button } from '@/components/shared/Button'
 import { CTASection } from '@/components/shared/CTASection'
 import { Marquee } from '@/components/shared/Marquee'
 import { PageHero } from '@/components/shared/PageHero'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { PhotoPlaceholder } from '@/components/shared/PhotoPlaceholder'
 import { Reveal } from '@/components/shared/Reveal'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import {
   celebrationPhoto,
+  educationalVisitPhoto,
   fireDrillPhoto,
   playgroundPhoto,
-  treePlantingPhoto,
   yogaPhoto,
 } from '@/data/media'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -90,11 +91,9 @@ export function StudentLife() {
               <Reveal key={block.title} delay={(index % 2) * 0.06}>
                 <article className="group h-full overflow-hidden rounded-3xl border border-ink/10 bg-paper transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card">
                   <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={block.photo.src}
-                      alt={block.photo.alt}
-                      loading="lazy"
-                      decoding="async"
+                    <PhotoImage
+                      photo={block.photo}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/55 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.16em] text-paper/80 backdrop-blur-sm">
@@ -194,9 +193,9 @@ export function StudentLife() {
             </p>
             <div className="mt-7 space-y-3">
               {[
-                'Annual Day is part of the school’s published calendar.',
-                'Festivals and national occasions are celebrated on campus.',
-                'Safety demonstrations and planting drives are part of school life.',
+                'Annual Day and South Indian drama form part of the school’s creative calendar.',
+                'Sports include basketball, football, volleyball, karate, kickboxing, skating, and kho-kho.',
+                'Fire safety demonstrations and outstation educational visits build practical awareness.',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <span
@@ -207,34 +206,35 @@ export function StudentLife() {
                 </div>
               ))}
             </div>
-            <Button to="/gallery" variant="outline" arrow className="mt-8">
-              See the photo gallery
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button to="/co-curricular" variant="primary" arrow>
+                Co-Curricular Activities
+              </Button>
+              <Button to="/gallery" variant="outline">
+                See the photo gallery
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-4 lg:col-span-7 sm:grid-cols-2">
             <Reveal>
               <figure className="overflow-hidden rounded-3xl border border-ink/10">
-                <img
-                  src={treePlantingPhoto.src}
-                  alt={treePlantingPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={educationalVisitPhoto}
+                  sizes="(min-width: 1024px) 29vw, (min-width: 640px) 50vw, 100vw"
                   className="aspect-[4/5] h-full w-full object-cover"
                 />
                 <figcaption className="bg-paper px-4 py-3 text-[10px] font-medium text-body">
-                  A tree-planting activity with students and staff.
+                  Students and faculty during an inter-school educational visit.
                 </figcaption>
               </figure>
             </Reveal>
             <Reveal delay={0.06}>
               <div className="grid gap-4">
                 <figure className="overflow-hidden rounded-3xl border border-ink/10">
-                  <img
-                    src={fireDrillPhoto.src}
-                    alt={fireDrillPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={fireDrillPhoto}
+                    sizes="(min-width: 1024px) 29vw, (min-width: 640px) 50vw, 100vw"
                     className="aspect-[4/3] h-full w-full object-cover"
                   />
                   <figcaption className="bg-paper px-4 py-3 text-[10px] font-medium text-body">

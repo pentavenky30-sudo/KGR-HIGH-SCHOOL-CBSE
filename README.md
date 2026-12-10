@@ -70,8 +70,8 @@ src/
   lib/           Utilities, motion tokens, Lenis registry
   pages/         One file per route
 public/
-  images/        Genuine school photographs
-  favicon.svg
+  images/        Genuine school photographs and the school crest
+  favicon.png, apple-touch-icon.png
 ```
 
 Routes: `/`, `/about`, `/academics`, `/admissions`, `/achievements`, `/facilities`, `/student-life`, `/gallery`, `/resources`, `/contact`, plus a 404 page.

@@ -2,7 +2,7 @@ import { ArrowUpRight, Info } from 'lucide-react'
 import { Button } from '@/components/shared/Button'
 import { CTASection } from '@/components/shared/CTASection'
 import { PageHero } from '@/components/shared/PageHero'
-import { PhotoPlaceholder } from '@/components/shared/PhotoPlaceholder'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { Reveal } from '@/components/shared/Reveal'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import type { Photo } from '@/data/media'
@@ -10,6 +10,10 @@ import {
   classroomPhoto,
   computerLabPhoto,
   fireDrillPhoto,
+  hostelIllustration,
+  indoorGamesIllustration,
+  libraryIllustration,
+  playgroundIllustration,
   playgroundPhoto,
   sciencePhoto,
   yogaPhoto,
@@ -20,59 +24,193 @@ type Facility = {
   title: string
   category: string
   text: string
-  photo?: Photo
-  placeholder?: 'library' | 'hostel'
+  highlights: string[]
+  photo: Photo
+  note?: string
 }
 
-const facilities: Facility[] = [
+const coreFacilities: Facility[] = [
   {
-    title: 'Computer laboratory',
-    category: 'Learning',
-    text: 'A well-equipped computer laboratory where students practise, build projects and learn to use technology with purpose.',
+    title: 'Computer Laboratory',
+    category: 'Digital Learning',
+    text: 'A well-equipped computer laboratory supporting hands-on computing practice, research, and guided digital learning across classes.',
+    highlights: [
+      'Well-equipped computer laboratory',
+      'Broadband internet connection',
+      'Digital learning facilities',
+    ],
     photo: computerLabPhoto,
   },
   {
-    title: 'Library',
-    category: 'Learning',
-    text: 'A spacious library supporting reading across subjects — and the independent habit of following a question.',
-    placeholder: 'library',
+    title: 'Playgrounds',
+    category: 'Outdoor Sports',
+    text: 'Spacious outdoor school sports grounds for football, basketball, volleyball, kho-kho, karate, skating, weight lifting, and archery (in planning).',
+    highlights: [
+      'Basketball',
+      'Football',
+      'Volleyball',
+      'Weight lifting',
+      'Kho-kho',
+      'Karate',
+      'Skating',
+      'Archery (in planning)',
+    ],
+    photo: playgroundIllustration,
+    note: 'Illustrative sports ground image inspired by the KGR playground reference (not an actual KGR photograph). See “Campus in action” below for an actual KGR basketball court photo.',
   },
   {
-    title: 'Classrooms',
-    category: 'Everyday',
-    text: 'The everyday rooms of the school: a place for explanation, practice, questions and the work of getting better.',
-    photo: classroomPhoto,
+    title: 'Music, Yoga & Dance Room',
+    category: 'Arts & Wellbeing',
+    text: 'A dedicated creative and wellness space bringing together instrumental music, rhythmic dance, and regular yoga sessions.',
+    highlights: [
+      'Musical instruments',
+      'Dedicated dance room',
+      'DTS sound system',
+      'Yoga activities',
+    ],
+    photo: yogaPhoto,
+    note: 'Actual KGR photograph showing students participating in a yoga session on campus.',
   },
   {
-    title: 'Playgrounds & basketball',
-    category: 'Sport',
-    text: 'Ample playgrounds for daily play, with a basketball court for practice and games.',
-    photo: playgroundPhoto,
+    title: 'Library & Digital Library',
+    category: 'Reading & Research',
+    text: 'A spacious reading environment with stocked bookshelves, dedicated reading tables, and digital library stations housing more than 3,500 titles.',
+    highlights: [
+      'More than 3,500 titles in the digital library',
+      'Reading tables & print collection',
+      'Quiet study atmosphere',
+    ],
+    photo: libraryIllustration,
+    note: 'Illustrative library image representing the 3,500+ title digital and print reading environment (not an actual KGR photograph).',
   },
   {
-    title: 'Science & practical learning',
-    category: 'Learning',
-    text: 'Practical science, laboratory habits and hands-on activities that give ideas something physical to hold on to.',
+    title: 'Composite Science Lab',
+    category: 'Practical Science',
+    text: 'Hands-on laboratory facilities built to connect classroom science concepts with real experiments, observation, and scientific curiosity.',
+    highlights: [
+      'Science learning',
+      'Practical activities',
+      'Curiosity and innovation',
+    ],
     photo: sciencePhoto,
   },
   {
-    title: 'Hostel',
-    category: 'Living',
-    text: 'The school lists a hostel facility for students. Availability, eligibility and daily arrangements should be confirmed with the office.',
-    placeholder: 'hostel',
+    title: 'Indoor Games Hall',
+    category: 'Mind & Focus',
+    text: 'A spacious indoor recreation hall with separate tables for chess, carrom, and indoor activities that build focus and friendly teamwork.',
+    highlights: ['Carrom', 'Chess', 'Dedicated indoor game tables'],
+    photo: indoorGamesIllustration,
+    note: 'Illustrative indoor games hall image showing separate chess and carrom tables (not an actual KGR photograph).',
   },
 ]
 
+const additionalSpaces: Facility[] = [
+  {
+    title: 'Classrooms',
+    category: 'Everyday Learning',
+    text: 'Focused, structured classrooms from Pre-primary to Class X — the everyday home of explanation, practice, and discussion.',
+    highlights: ['Pre-primary (UKG) to Class X', 'CBSE aligned'],
+    photo: classroomPhoto,
+  },
+  {
+    title: 'Hostel Facility',
+    category: 'Residential',
+    text: 'A welcoming residential school hostel offering clean student accommodation, beds, individual study tables, and supervised daily routines alongside Day Scholar enrollment.',
+    highlights: [
+      'Clean student accommodation',
+      'Beds & study tables',
+      'Day Scholar & Hostel enquiry',
+    ],
+    photo: hostelIllustration,
+    note: 'Illustrative hostel accommodation image showing a clean residential study-and-sleep setup (not an actual KGR photograph). Availability and rules are confirmed by the school office.',
+  },
+]
+
+function FacilityCard({
+  facility,
+  index,
+}: {
+  facility: Facility
+  index: number
+}) {
+  const isIllustrative = Boolean(facility.photo.illustrative)
+
+  return (
+    <Reveal delay={(index % 3) * 0.05}>
+      <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-paper transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-mist">
+          <PhotoImage
+            photo={facility.photo}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+          />
+          <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/65 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.16em] text-paper backdrop-blur-sm">
+            {facility.category}
+          </span>
+          <span
+            className={
+              isIllustrative
+                ? 'absolute right-4 top-4 rounded-full border border-gold/50 bg-ink/75 px-2.5 py-1 text-[8.5px] font-bold uppercase tracking-[0.14em] text-gold backdrop-blur-sm'
+                : 'absolute right-4 top-4 rounded-full border border-white/25 bg-blue-deep/80 px-2.5 py-1 text-[8.5px] font-bold uppercase tracking-[0.14em] text-paper backdrop-blur-sm'
+            }
+          >
+            {isIllustrative ? 'Illustrative image' : 'Actual KGR photo'}
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-[1.35rem] leading-tight tracking-[-0.035em]">
+              {facility.title}
+            </h3>
+            <span className="mt-1 text-[9px] font-bold tracking-[0.18em] text-body/35">
+              0{index + 1}
+            </span>
+          </div>
+
+          <p className="mt-3 text-[12.5px] leading-[1.8] text-body">
+            {facility.text}
+          </p>
+
+          <ul className="mt-5 flex flex-wrap gap-1.5 pt-1">
+            {facility.highlights.map((item) => {
+              const planning = item.toLowerCase().includes('planning')
+              return (
+                <li
+                  key={item}
+                  className={
+                    planning
+                      ? 'rounded-full border border-gold/60 bg-gold/20 px-2.5 py-1 text-[10px] font-bold text-ink'
+                      : 'rounded-full border border-ink/10 bg-chalk px-2.5 py-1 text-[10px] font-semibold text-ink/75'
+                  }
+                >
+                  {item}
+                </li>
+              )
+            })}
+          </ul>
+
+          {facility.note && (
+            <p className="mt-4 rounded-xl bg-mist px-3 py-2 text-[10.5px] leading-relaxed text-body/85">
+              {facility.note}
+            </p>
+          )}
+        </div>
+      </article>
+    </Reveal>
+  )
+}
+
 export function Facilities() {
   usePageMeta(
-    'Facilities — KGR High School (CBSE), Jagtial',
-    'Campus facilities at KGR High School, Jagtial — computer laboratory, library, classrooms, playgrounds, basketball and hostel, with genuine school photographs.',
+    'Infrastructure Facilities — KGR High School (CBSE), Jagtial',
+    'Explore KGR High School campus facilities: Computer Laboratory with broadband, Playgrounds (football, basketball, volleyball, karate, skating, kho-kho, weight lifting, archery in planning), Music/Yoga/Dance Room with DTS sound, 3,500+ title Digital Library, Composite Science Lab, Indoor Games Hall, and Hostel.',
   )
 
   return (
     <>
       <PageHero
-        kicker="Facilities"
+        kicker="Infrastructure Facilities"
         index="05"
         title={
           <>
@@ -82,13 +220,13 @@ export function Facilities() {
             </span>
           </>
         }
-        intro="A computer laboratory, a library, classrooms, open ground and a basketball court — the places where the school’s day actually happens."
+        intro="From a broadband-enabled computer laboratory and a 3,500+ title digital library to composite science labs, outdoor sports grounds, indoor games halls, and student hostel facilities."
         photo={playgroundPhoto}
         meta={[
-          { label: 'Learning', value: 'Computer lab · Library · Classrooms' },
-          { label: 'Sport', value: 'Playgrounds · Basketball' },
-          { label: 'Living', value: 'Hostel — details to confirm' },
-          { label: 'Campus', value: 'Mothe, Jagtial' },
+          { label: 'Digital & Science', value: 'Computer Lab · Composite Science Lab' },
+          { label: 'Library', value: '3,500+ digital titles' },
+          { label: 'Sports & Indoor', value: 'Football, Basketball · Chess & Carrom' },
+          { label: 'Living', value: 'Day Scholar · Hostel facility' },
         ]}
       />
 
@@ -96,70 +234,41 @@ export function Facilities() {
         <div className="container-x">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              kicker="On campus"
+              kicker="Campus infrastructure"
               title={
                 <>
-                  Built for the ordinary{' '}
-                  <span className="serif-accent text-blue">day.</span>
+                  Built for curiosity,{' '}
+                  <span className="serif-accent text-blue">skill &amp; play.</span>
                 </>
               }
-              intro="Good facilities are not a list of features. They are the places a child uses on a Tuesday — and remembers years later."
+              intro="Core learning, creative, sporting, and residential environments supporting KGR High School students in Mothe, Jagtial."
             />
             <Reveal delay={0.1}>
               <p className="max-w-xs text-[11.5px] leading-relaxed text-body md:text-right">
-                Genuine school photographs are used where available. Missing
-                images are clearly marked placeholders.
+                Each facility card clearly distinguishes{' '}
+                <strong className="text-ink">Actual KGR photos</strong> from{' '}
+                <strong className="text-ink">Illustrative images</strong>.
               </p>
             </Reveal>
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {facilities.map((facility, index) => (
-              <Reveal key={facility.title} delay={(index % 3) * 0.05}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-paper transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-card">
-                  <div className="relative h-56 overflow-hidden bg-mist">
-                    {facility.photo ? (
-                      <img
-                        src={facility.photo.src}
-                        alt={facility.photo.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <PhotoPlaceholder
-                        kind={facility.placeholder}
-                        label={facility.title}
-                        note="School photograph to be added"
-                        index={`FAC · 0${index + 1}`}
-                      />
-                    )}
-                    <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-ink/55 px-3 py-1.5 text-[8.5px] font-bold uppercase tracking-[0.16em] text-paper/80 backdrop-blur-sm">
-                      {facility.category}
-                    </span>
-                  </div>
+            {coreFacilities.map((facility, index) => (
+              <FacilityCard
+                key={facility.title}
+                facility={facility}
+                index={index}
+              />
+            ))}
+          </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <h3 className="text-[1.35rem] leading-tight tracking-[-0.035em]">
-                        {facility.title}
-                      </h3>
-                      <span className="mt-1 text-[9px] font-bold tracking-[0.18em] text-body/30">
-                        0{index + 1}
-                      </span>
-                    </div>
-                    <p className="mt-3 flex-1 text-[12.5px] leading-[1.85] text-body">
-                      {facility.text}
-                    </p>
-                    {facility.title === 'Hostel' && (
-                      <p className="mt-4 rounded-xl bg-gold/15 p-3 text-[10px] leading-relaxed text-body">
-                        Details of the hostel facility are not published on this
-                        site. Please ask the school office.
-                      </p>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {additionalSpaces.map((facility, index) => (
+              <FacilityCard
+                key={facility.title}
+                facility={facility}
+                index={coreFacilities.length + index}
+              />
             ))}
           </div>
 
@@ -169,14 +278,15 @@ export function Facilities() {
                 className="mt-0.5 h-4 w-4 shrink-0 text-blue"
                 aria-hidden="true"
               />
-              <p className="text-[11px] leading-relaxed text-body">
-                Library and hostel photographs are designed placeholders because
-                no suitable school photograph was available. Replace them in{' '}
-                <code className="rounded bg-paper px-1.5 py-0.5 text-[10px] text-ink">
-                  public/images
-                </code>{' '}
-                and update the content in one place. Facility availability and
-                rules are confirmed by the school office.
+              <p className="text-[11.5px] leading-relaxed text-body">
+                <strong>Transparency note:</strong> Photographs for the Computer
+                Laboratory, Composite Science Lab, Classrooms, Yoga activities,
+                and Basketball court are actual photographs from KGR High School.
+                Images shown on the Library &amp; Digital Library, Playgrounds
+                (football &amp; sports ground), Indoor Games Hall, and Hostel
+                cards are AI-created <strong>illustrative images</strong> used
+                to represent those environments visually and are not claimed as
+                actual KGR school photographs.
               </p>
             </div>
           </Reveal>
@@ -186,53 +296,61 @@ export function Facilities() {
       <section className="section-pad border-y border-ink/10 bg-chalk">
         <div className="container-x">
           <SectionHeading
-            kicker="Beyond the room list"
+            kicker="Campus in action"
             title={
               <>
                 A campus with a{' '}
                 <span className="serif-accent text-blue">pulse.</span>
               </>
             }
-            intro="Facilities matter because of what happens in them. Sport, yoga, safety drills and the ordinary gatherings of school life use the same grounds every week."
+            intro="Actual photographs from the KGR High School campus showing basketball on the school court, outdoor yoga sessions, and fire safety awareness."
           />
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
             <Reveal>
               <figure className="relative overflow-hidden rounded-3xl border border-ink/10">
-                <img
-                  src={yogaPhoto.src}
-                  alt={yogaPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={playgroundPhoto}
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="aspect-[4/3] h-full w-full object-cover"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-14 text-[11px] font-medium text-paper/80">
-                  Yoga on the school grounds.
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-14 text-[11px] font-medium text-paper/85">
+                  Actual KGR photo · Basketball on the school playground.
                 </figcaption>
               </figure>
             </Reveal>
-            <Reveal delay={0.06}>
+            <Reveal delay={0.05}>
               <figure className="relative overflow-hidden rounded-3xl border border-ink/10">
-                <img
-                  src={fireDrillPhoto.src}
-                  alt={fireDrillPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={yogaPhoto}
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="aspect-[4/3] h-full w-full object-cover"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-14 text-[11px] font-medium text-paper/80">
-                  A fire safety demonstration on campus.
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-14 text-[11px] font-medium text-paper/85">
+                  Actual KGR photo · Yoga activities on the KGR campus.
+                </figcaption>
+              </figure>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <figure className="relative overflow-hidden rounded-3xl border border-ink/10">
+                <PhotoImage
+                  photo={fireDrillPhoto}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="aspect-[4/3] h-full w-full object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-14 text-[11px] font-medium text-paper/85">
+                  Actual KGR photo · Fire safety awareness demonstration at school.
                 </figcaption>
               </figure>
             </Reveal>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button to="/student-life" variant="primary" arrow>
-              Student life
+            <Button to="/co-curricular" variant="primary" arrow>
+              Co-Curricular Activities
             </Button>
             <Button to="/gallery" variant="outline">
-              Photo gallery
+              Photo Gallery
             </Button>
           </div>
         </div>
@@ -263,7 +381,7 @@ export function Facilities() {
       <CTASection
         kicker="Visit the campus"
         title="Walk the grounds. See the rooms."
-        intro="A visit answers questions a photograph cannot. Arrange a time with the school office and see the campus for yourself."
+        intro="Arrange a visit with the school office to tour the computer lab, digital library, science lab, playgrounds, and hostel in person."
       />
     </>
   )

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { Reveal } from '@/components/shared/Reveal'
 import type { Photo } from '@/data/media'
 import { cn } from '@/lib/utils'
@@ -35,11 +36,10 @@ export function PageHero({
     >
       {photo && (
         <div className="absolute inset-0 -z-10">
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            loading="eager"
-            decoding="async"
+          <PhotoImage
+            photo={photo}
+            priority
+            sizes="100vw"
             className="h-full w-full object-cover object-[68%_center] opacity-55 md:opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/92 to-ink/35 md:via-ink/80 md:to-ink/10" />

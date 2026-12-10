@@ -26,8 +26,12 @@ export function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 26)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [location.pathname])
 
   useEffect(() => {
     setOpen(false)
@@ -64,9 +68,9 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500',
+          'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200',
           solid
-            ? 'border-b border-ink/10 bg-paper/90 shadow-[0_10px_40px_-28px_rgba(7,26,51,0.4)] backdrop-blur-xl'
+            ? 'border-b border-ink/10 bg-paper/95 shadow-[0_10px_40px_-28px_rgba(7,26,51,0.4)] backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent',
         )}
       >
@@ -189,7 +193,7 @@ export function Navbar() {
             <a
               href={`tel:${school.phones[0].tel}`}
               className={cn(
-                'hidden h-10 w-10 items-center justify-center rounded-full border transition-colors 2xl:inline-flex',
+                'hidden h-11 w-11 items-center justify-center rounded-full border transition-colors lg:inline-flex',
                 solid
                   ? 'border-ink/15 text-ink hover:border-ink/40'
                   : 'border-paper/25 text-paper hover:border-paper/60',
@@ -204,7 +208,7 @@ export function Navbar() {
               size="sm"
               variant={solid ? 'primary' : 'gold'}
               arrow
-              className="hidden sm:inline-flex"
+              className="hidden h-11 sm:inline-flex"
             >
               Enquire
             </Button>
@@ -217,7 +221,7 @@ export function Navbar() {
               aria-label={open ? 'Close menu' : 'Open menu'}
               className={cn(
                 'inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors xl:hidden',
-                solid || open
+                solid
                   ? 'border-ink/15 text-ink hover:border-ink/40'
                   : 'border-paper/25 text-paper hover:border-paper/60',
               )}
@@ -240,7 +244,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-ink text-paper xl:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ink text-paper xl:hidden"
           >
             <div
               className="pointer-events-none absolute inset-0 grid-lines opacity-60"
@@ -320,7 +324,7 @@ export function Navbar() {
                       className="flex items-baseline gap-4 border-b border-white/10 py-3.5"
                     >
                       <span className="text-[9px] font-bold tracking-[0.2em] text-gold">
-                        {String(index + 6).padStart(2, '0')}
+                        {String(index + primary.length + 1).padStart(2, '0')}
                       </span>
                       <span className="font-display text-[2rem] italic leading-none">
                         {link.label}

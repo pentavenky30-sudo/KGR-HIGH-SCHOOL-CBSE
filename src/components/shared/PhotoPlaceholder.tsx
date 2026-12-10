@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Kind = 'library' | 'music' | 'hostel' | 'generic'
+type Kind =
+  | 'library'
+  | 'music'
+  | 'hostel'
+  | 'indoor'
+  | 'cocurricular'
+  | 'generic'
 
 const art: Record<Kind, ReactNode> = {
   library: (
@@ -20,6 +26,24 @@ const art: Record<Kind, ReactNode> = {
       <circle cx="93" cy="94" r="7" stroke="currentColor" strokeWidth="1.3" />
       <circle cx="127" cy="86" r="7" stroke="currentColor" strokeWidth="1.3" />
       <path d="M24 80h20M196 80h20M40 52l12 8M188 100l12 8M40 108l12-8M188 60l12-8" stroke="currentColor" strokeWidth="1" opacity="0.45" />
+    </svg>
+  ),
+  indoor: (
+    <svg viewBox="0 0 240 160" fill="none" aria-hidden="true" className="h-full w-full">
+      <rect x="64" y="24" width="112" height="112" rx="8" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="76" y="36" width="88" height="88" stroke="currentColor" strokeWidth="1" opacity="0.65" />
+      <path d="M98 36v88M120 36v88M142 36v88M76 58h88M76 80h88M76 102h88" stroke="currentColor" strokeWidth="0.9" opacity="0.45" />
+      <circle cx="120" cy="80" r="14" stroke="currentColor" strokeWidth="1.2" opacity="0.8" />
+      <circle cx="80" cy="40" r="3" fill="currentColor" opacity="0.6" />
+      <circle cx="160" cy="40" r="3" fill="currentColor" opacity="0.6" />
+      <circle cx="80" cy="120" r="3" fill="currentColor" opacity="0.6" />
+      <circle cx="160" cy="120" r="3" fill="currentColor" opacity="0.6" />
+    </svg>
+  ),
+  cocurricular: (
+    <svg viewBox="0 0 240 160" fill="none" aria-hidden="true" className="h-full w-full">
+      <path d="M120 26l14 28 31 5-22 22 5 31-28-15-28 15 5-31-22-22 31-5 14-28z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+      <circle cx="120" cy="76" r="48" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" opacity="0.45" />
     </svg>
   ),
   hostel: (
@@ -42,14 +66,16 @@ const art: Record<Kind, ReactNode> = {
 export function PhotoPlaceholder({
   kind = 'generic',
   label,
-  note = 'Photograph to be added',
+  note = 'School photograph to be added',
   index = 'KGR',
+  badge = 'Illustration',
   className,
 }: {
   kind?: Kind
   label: string
   note?: string
   index?: string
+  badge?: string
   className?: string
 }) {
   return (
@@ -59,7 +85,7 @@ export function PhotoPlaceholder({
         className,
       )}
       role="img"
-      aria-label={`${label} — designed placeholder image`}
+      aria-label={`${label} — architectural illustration awaiting school photograph`}
     >
       <div className="absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
       <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/25 blur-2xl" aria-hidden="true" />
@@ -69,7 +95,7 @@ export function PhotoPlaceholder({
           {index}
         </span>
         <span className="rounded-full border border-white/15 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.18em] text-gold">
-          Placeholder
+          {badge}
         </span>
       </div>
       <div className="relative z-10 mx-auto h-32 w-48 text-gold/75 md:h-40 md:w-60">

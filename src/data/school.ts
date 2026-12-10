@@ -1,18 +1,19 @@
 /**
  * KGR HIGH SCHOOL — single source of truth.
  *
- * Everything marked "confirm" should be verified by the school office before
- * the site is published. Keep phone numbers, links and affiliation details here
- * so they are edited in one place.
+ * Everything marked for confirmation should be verified with the school office
+ * before publishing updates. Keep phone numbers, social links, affiliation
+ * details and curriculum summaries here so they are edited in one place.
  */
 
 export const school = {
   name: 'KGR High School',
   nameWithAffiliation: 'KGR High School (CBSE)',
   teluguName: 'కే జి ఆర్ పబ్లిక్ పాఠశాల',
-  affiliationNo: '3630266', // Confirm with CBSE / school records before publishing.
+  motto: 'The End Of Education Is Character',
+  affiliationNo: '3630266',
   affiliationNote: 'Affiliated to CBSE, New Delhi',
-  classes: 'Pre-primary to Class X',
+  classes: 'Pre-primary (UKG) to Class X',
   addressLines: [
     'House No. 4-65/2/A, Opposite Petrol Bunk',
     'Gollapally Road, Mothe',
@@ -46,7 +47,7 @@ export const school = {
     },
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/kgr_high_school',
+      href: 'https://www.instagram.com/kgr_high_school?igsh=MWVoc2t1dTU0Y2txOA==',
       handle: '@kgr_high_school',
     },
     {
@@ -55,6 +56,12 @@ export const school = {
       handle: '@schsjgl7132',
     },
   ],
+  promoVideo: {
+    id: 'T9g-zE-1KIU',
+    url: 'https://www.youtube.com/watch?v=T9g-zE-1KIU',
+    title: 'KGR High School (CBSE), Jagtial — Official School Video',
+    caption: 'Watch KGR High School’s official promotional video on YouTube.',
+  },
   visitingHours: [
     {
       range: 'Monday – Saturday, 9:00 AM – 4:00 PM',
@@ -71,6 +78,9 @@ export const school = {
 
 export const classOptions = [
   'Pre-primary',
+  'Nursery',
+  'LKG',
+  'UKG',
   'Class I',
   'Class II',
   'Class III',
@@ -83,31 +93,43 @@ export const classOptions = [
   'Class X',
 ] as const
 
+export const academicYearOptions = ['2026–27', '2027–28'] as const
+
 export const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Academics', href: '/academics' },
   { label: 'Admissions', href: '/admissions' },
-  { label: 'Achievements', href: '/achievements' },
-  { label: 'Resources', href: '/resources' },
+  { label: 'Fees', href: '/fees' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ] as const
 
 export const campusLinks = [
   {
-    label: 'Facilities',
+    label: 'Infrastructure & Facilities',
     href: '/facilities',
-    description: 'Spaces for learning, play and living.',
+    description: 'Computer lab, 3,500+ title library, science lab, playgrounds and indoor games.',
+  },
+  {
+    label: 'Co-Curricular Activities',
+    href: '/co-curricular',
+    description: 'Kickboxing, South Indian drama, music, District Science Fair, skating and basketball.',
   },
   {
     label: 'Student Life',
     href: '/student-life',
-    description: 'Sport, music and life beyond the classroom.',
+    description: 'Sport, yoga, festivals and life beyond the classroom.',
   },
   {
-    label: 'Gallery',
-    href: '/gallery',
-    description: 'A visual record of the school.',
+    label: 'Achievements',
+    href: '/achievements',
+    description: 'NSEJS & RMO 2024 recognition and national selections.',
+  },
+  {
+    label: 'Homework & Resources',
+    href: '/resources',
+    description: 'Branch homework sheets, official portals, CBSE and NCERT links.',
   },
 ] as const
 
@@ -115,16 +137,18 @@ export const footerLinks = {
   explore: [
     { label: 'Home', href: '/' },
     { label: 'About the School', href: '/about' },
-    { label: 'Academics', href: '/academics' },
-    { label: 'Admissions', href: '/admissions' },
+    { label: 'Academics (UKG – Class X)', href: '/academics' },
+    { label: 'Admissions Enquiry', href: '/admissions' },
+    { label: 'Fees & Uniform Info', href: '/fees' },
     { label: 'Achievements', href: '/achievements' },
-    { label: 'Homework & Resources', href: '/resources' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Contact & Directions', href: '/contact' },
   ],
   campus: [
-    { label: 'Facilities', href: '/facilities' },
+    { label: 'Infrastructure Facilities', href: '/facilities' },
+    { label: 'Co-Curricular Activities', href: '/co-curricular' },
     { label: 'Student Life', href: '/student-life' },
-    { label: 'Gallery', href: '/gallery' },
+    { label: 'Photo Gallery', href: '/gallery' },
+    { label: 'Homework & Resources', href: '/resources' },
   ],
 } as const
 
@@ -191,7 +215,7 @@ export const resourceLinks = {
     {
       title: 'Fees information page',
       description:
-        'The official fees page on the school website. Fee amounts are not reproduced here.',
+        'The official fees page on the school website. Verify current fees directly with the office.',
       href: 'https://kgrps.com/fees',
       external: true,
       tag: 'Official page',
@@ -254,23 +278,27 @@ export const resourceLinks = {
 export const admissionsFaq = [
   {
     q: 'Does submitting this form admit my child?',
-    a: 'No. This is an admission enquiry. Nothing is booked or confirmed by sending it. The school office will explain the formal admission process and any current availability.',
+    a: 'No. This is an admission enquiry only. Nothing is stored on a server and no seat is reserved or confirmed by sending it. The school office will explain the formal admission steps and current availability.',
+  },
+  {
+    q: 'How is my family’s enquiry sent and protected?',
+    a: 'This website does not store student or parent information in any database. When you submit the form, your browser prepares a formatted summary that you can review and send directly to the official school WhatsApp number (8096192354), or copy to share by phone/visit.',
   },
   {
     q: 'Are seats available right now?',
-    a: 'This website does not display live seat availability, and we will not guess. Please contact the school office for the current position.',
+    a: 'This website does not display live seat availability, and we will not guess. Please contact the school office for the current position for your child’s class.',
   },
   {
-    q: 'What are the fees?',
-    a: 'Fee amounts are not listed on this website. They are shared by the school office. Please call or use the WhatsApp enquiry option.',
+    q: 'What are the fees and hostel options?',
+    a: 'Historical reference schedules from 2020–21 do not reflect current fees. Current Day Scholar and Hostel fee details are shared directly by the school office — see the Fees page or ask on WhatsApp.',
   },
   {
     q: 'Which classes does KGR offer?',
-    a: 'KGR High School offers CBSE education from pre-primary to Class X.',
+    a: 'KGR High School offers CBSE education from Pre-primary (UKG) to Class X.',
   },
   {
     q: 'What documents should we bring?',
-    a: 'Document requirements can change. The school office will share the current checklist before your visit.',
+    a: 'Document requirements (such as birth certificate, transfer certificate from previous school, and photographs) can vary by class. The school office will share the current checklist before your visit.',
   },
 ] as const
 
@@ -285,7 +313,7 @@ export const contactFaq = [
   },
   {
     q: 'Can I apply for admission online?',
-    a: 'You can start an enquiry here. Formal admission happens through the school office; this website does not reserve seats.',
+    a: 'You can start a detailed admission enquiry on the Admissions page. Formal admission happens in person through the school office; this website does not store data or reserve seats.',
   },
 ] as const
 

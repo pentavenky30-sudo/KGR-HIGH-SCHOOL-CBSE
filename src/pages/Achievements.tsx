@@ -2,6 +2,7 @@ import { Award, ExternalLink, Medal, Sparkles } from 'lucide-react'
 import { Button } from '@/components/shared/Button'
 import { CTASection } from '@/components/shared/CTASection'
 import { PageHero } from '@/components/shared/PageHero'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { Reveal } from '@/components/shared/Reveal'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { campusHero, rmoPosterPhoto } from '@/data/media'
@@ -136,11 +137,9 @@ export function Achievements() {
                   rel="noopener noreferrer"
                   className="group block overflow-hidden rounded-3xl border border-ink/10 bg-chalk"
                 >
-                  <img
-                    src={rmoPosterPhoto.src}
-                    alt={rmoPosterPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={rmoPosterPhoto}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
                     className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.015]"
                   />
                   <div className="flex items-center justify-between gap-4 border-t border-ink/10 bg-paper px-5 py-4">

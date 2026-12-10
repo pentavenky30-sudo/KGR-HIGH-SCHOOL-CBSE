@@ -23,15 +23,14 @@ export function Footer() {
       />
 
       <div className="container-x relative pb-10 pt-16 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-12 lg:gap-12">
+          <div className="col-span-2 lg:col-span-4">
             <Link to="/" aria-label="KGR High School — home">
-              <Logo tone="light" />
+              <Logo tone="light" showMotto />
             </Link>
             <p className="mt-6 max-w-xs text-[13px] leading-[1.9] text-paper/55">
               A CBSE school in Mothe, Jagtial, teaching children from
-              pre-primary through Class X — with room for curiosity, sport and
-              the confidence to attempt hard things.
+              pre-primary (UKG) through Class X — guided by our motto, “{school.motto}”.
             </p>
             <div className="mt-6 flex gap-2.5">
               {school.socials.map((social) => (
@@ -58,7 +57,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-[13px] text-paper/60 transition-colors hover:text-paper"
+                    className="inline-flex min-h-8 items-center text-[13px] text-paper/60 transition-colors hover:text-paper"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +75,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-[13px] text-paper/60 transition-colors hover:text-paper"
+                    className="inline-flex min-h-8 items-center text-[13px] text-paper/60 transition-colors hover:text-paper"
                   >
                     {link.label}
                   </Link>
@@ -85,7 +84,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">
               Contact
             </p>

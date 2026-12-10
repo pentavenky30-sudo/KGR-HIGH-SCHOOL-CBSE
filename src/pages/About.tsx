@@ -10,6 +10,7 @@ import {
 import { Button } from '@/components/shared/Button'
 import { CTASection } from '@/components/shared/CTASection'
 import { PageHero } from '@/components/shared/PageHero'
+import { PhotoImage } from '@/components/shared/PhotoImage'
 import { Reveal } from '@/components/shared/Reveal'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { campusEntrance, campusHero, celebrationPhoto } from '@/data/media'
@@ -25,9 +26,10 @@ type Fact = {
 
 const facts: Fact[] = [
   { label: 'School', value: 'KGR High School (CBSE)' },
+  { label: 'Motto', value: school.motto },
   { label: 'Telugu name', value: school.teluguName, telugu: true },
   { label: 'Affiliation', value: `CBSE · No. ${school.affiliationNo}` },
-  { label: 'Classes', value: 'Pre-primary to Class X' },
+  { label: 'Classes', value: 'Pre-primary (UKG) to Class X' },
   {
     label: 'Campus',
     value:
@@ -149,11 +151,9 @@ export function About() {
             <Reveal>
               <div className="overflow-hidden rounded-4xl border border-ink/10 bg-chalk">
                 <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={campusHero.src}
-                    alt={campusHero.alt}
-                    loading="lazy"
-                    decoding="async"
+                  <PhotoImage
+                    photo={campusHero}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
@@ -256,11 +256,9 @@ export function About() {
           <div className="lg:col-span-6">
             <Reveal>
               <div className="overflow-hidden rounded-3xl border border-ink/10">
-                <img
-                  src={celebrationPhoto.src}
-                  alt={celebrationPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImage
+                  photo={celebrationPhoto}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="aspect-[4/3] h-full w-full object-cover"
                 />
               </div>

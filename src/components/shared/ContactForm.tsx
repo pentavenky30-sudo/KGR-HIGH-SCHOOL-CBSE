@@ -4,7 +4,7 @@ import { Button } from '@/components/shared/Button'
 import { whatsappUrl } from '@/data/school'
 
 const fieldClass =
-  'h-12 w-full rounded-xl border border-ink/15 bg-paper px-4 text-[13.5px] text-ink outline-none transition-colors placeholder:text-body/45 focus:border-blue focus:ring-2 focus:ring-blue/15'
+  'h-12 w-full rounded-xl border border-ink/15 bg-paper px-4 text-[16px] text-ink outline-none transition-colors placeholder:text-body/45 focus:border-blue focus:ring-2 focus:ring-blue/15 sm:text-[13.5px]'
 
 const labelClass =
   'mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-body/70'
@@ -92,7 +92,7 @@ export function ContactForm() {
             id="contact-subject"
             name="subject"
             defaultValue={subjects[0]}
-            className={`${fieldClass} appearance-none`}
+            className={`${fieldClass} select-chevron appearance-none`}
           >
             {subjects.map((subject) => (
               <option key={subject} value={subject}>
@@ -112,7 +112,7 @@ export function ContactForm() {
             required
             rows={5}
             placeholder="Write your question here."
-            className="w-full resize-y rounded-xl border border-ink/15 bg-paper px-4 py-3 text-[13.5px] leading-relaxed text-ink outline-none transition-colors placeholder:text-body/45 focus:border-blue focus:ring-2 focus:ring-blue/15"
+            className="w-full resize-y rounded-xl border border-ink/15 bg-paper px-4 py-3 text-[16px] leading-relaxed text-ink outline-none transition-colors placeholder:text-body/45 focus:border-blue focus:ring-2 focus:ring-blue/15 sm:text-[13.5px]"
           />
         </div>
 
